@@ -1,0 +1,7 @@
+click/
+.venv/
+.clickenv/
+sandbox/
+runs/
+__pycache__/
+*.pyc
