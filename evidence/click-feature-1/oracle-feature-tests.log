@@ -1,0 +1,37 @@
+.................................                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_feature.py::test_decimal_is_exported
+PASSED test_feature.py::test_valid_values_convert_exactly[1.10]
+PASSED test_feature.py::test_valid_values_convert_exactly[0]
+PASSED test_feature.py::test_valid_values_convert_exactly[-3.14159]
+PASSED test_feature.py::test_valid_values_convert_exactly[1000000.000001]
+PASSED test_feature.py::test_valid_values_convert_exactly[1E+2]
+PASSED test_feature.py::test_valid_values_convert_exactly[.5]
+PASSED test_feature.py::test_valid_values_convert_exactly[+7]
+PASSED test_feature.py::test_trailing_zeros_are_kept
+PASSED test_feature.py::test_surrounding_whitespace_is_stripped
+PASSED test_feature.py::test_defaults_are_converted[0.00]
+PASSED test_feature.py::test_defaults_are_converted[5]
+PASSED test_feature.py::test_defaults_are_converted[0.5]
+PASSED test_feature.py::test_defaults_are_converted[default3]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[abc]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[1,5]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[1.2.3]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[1e]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[NaN]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[sNaN]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[Infinity]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[-Infinity]
+PASSED test_feature.py::test_invalid_values_are_rejected_with_a_usage_error[inf]
+PASSED test_feature.py::test_error_message_quotes_the_value
+PASSED test_feature.py::test_works_as_argument
+PASSED test_feature.py::test_works_with_multiple
+PASSED test_feature.py::test_works_in_a_tuple_type
+PASSED test_feature.py::test_help_shows_decimal_metavar
+PASSED test_feature.py::test_convert_without_context_or_param
+PASSED test_feature.py::test_decimal_instance_passes_through_unchanged
+PASSED test_feature.py::test_to_info_dict
+PASSED test_feature.py::test_repr
+33 passed in 0.10s
