@@ -1,0 +1,87 @@
+[
+  {
+    "name": "resilient-parsing guard removed",
+    "file": "src/click/core.py",
+    "old": "        if ctx.resilient_parsing:\n            return\n\n        params = self.get_params(ctx)\n",
+    "new": "        params = self.get_params(ctx)\n"
+  },
+  {
+    "name": "environment variable counts as use",
+    "file": "src/click/core.py",
+    "old": "ctx.get_parameter_source(p.name) is ParameterSource.COMMANDLINE",
+    "new": "ctx.get_parameter_source(p.name) in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)"
+  },
+  {
+    "name": "default counts as use",
+    "file": "src/click/core.py",
+    "old": "ctx.get_parameter_source(p.name) is ParameterSource.COMMANDLINE",
+    "new": "ctx.get_parameter_source(p.name) is not None"
+  },
+  {
+    "name": "option names swapped in the message",
+    "file": "src/click/core.py",
+    "old": ".format(first=param.opts[0], second=given[other_name].opts[0])",
+    "new": ".format(first=given[other_name].opts[0], second=param.opts[0])"
+  },
+  {
+    "name": "message wording changed",
+    "file": "src/click/core.py",
+    "old": "cannot be used together with",
+    "new": "cannot be combined with"
+  },
+  {
+    "name": "last name shown instead of the first",
+    "file": "src/click/core.py",
+    "old": "first=param.opts[0]",
+    "new": "first=param.opts[-1]"
+  },
+  {
+    "name": "stored as given instead of a tuple",
+    "file": "src/click/core.py",
+    "old": "        self.conflicts_with = tuple(self.conflicts_with)\n",
+    "new": ""
+  },
+  {
+    "name": "a single string accepted",
+    "file": "src/click/core.py",
+    "old": "if not isinstance(self.conflicts_with, (list, tuple)) or not all(",
+    "new": "if not all("
+  },
+  {
+    "name": "non-string items accepted",
+    "file": "src/click/core.py",
+    "old": "isinstance(name, str) for name in self.conflicts_with",
+    "new": "True for name in self.conflicts_with"
+  },
+  {
+    "name": "self conflict allowed",
+    "file": "src/click/core.py",
+    "old": "raise ValueError(\"An option cannot conflict with itself.\")",
+    "new": "pass"
+  },
+  {
+    "name": "check never runs",
+    "file": "src/click/core.py",
+    "old": "        self._check_conflicting_options(ctx)\n",
+    "new": "        pass\n"
+  },
+  {
+    "name": "declaration order reversed",
+    "file": "src/click/core.py",
+    "old": "        for param in params:\n            if not isinstance(param, Option) or param.name not in given:",
+    "new": "        for param in reversed(params):\n            if not isinstance(param, Option) or param.name not in given:"
+  },
+  {
+    "name": "conflicts_with order reversed",
+    "file": "src/click/core.py",
+    "old": "for other_name in getattr(param, \"conflicts_with\", ()):",
+    "new": "for other_name in reversed(getattr(param, \"conflicts_with\", ())):"
+  },
+  {
+    "name": "top-level import added",
+    "file": "src/click/core.py",
+    "old": "import enum\nimport errno\n",
+    "new": "import enum\nimport errno\nimport fractions\n",
+    "target": "regression"
+  }
+]

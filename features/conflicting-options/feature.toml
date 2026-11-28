@@ -1,0 +1,3 @@
+title = "conflicts_with: mutually exclusive options"
+task_id = "click-feature-4"
+novelty_keywords = ["conflicts_with"]
