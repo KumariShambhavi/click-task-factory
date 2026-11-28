@@ -310,8 +310,44 @@ def build(name):
     print(f"\nBUILD COMPLETE for '{name}': nop 0.0, oracle 1.0, {mlines[-1]}.")
 
 
+
+def build_all():
+    names = sorted(d.name for d in FEATURES.iterdir() if (d / "feature.toml").is_file())
+    rows, failed = [], 0
+    for name in names:
+        print(f"\n===== {name} =====", flush=True)
+        code = subprocess.run([sys.executable, str(ROOT / "factory.py"), "build", name]).returncode
+        meta = tomllib.loads((FEATURES / name / "feature.toml").read_text())
+        ev = ROOT / "evidence" / meta["task_id"] / "pipeline"
+
+        def load(fname):
+            try:
+                return json.loads((ev / fname).read_text())
+            except (OSError, ValueError):
+                return None
+
+        if code == 0 and load("nop-summary.json") and load("oracle-summary.json"):
+            nop, orc = load("nop-summary.json"), load("oracle-summary.json")
+            mutants = (ev / "mutation.txt").read_text().strip().splitlines()[-1]
+            rows.append(f"| {name} | {meta['task_id']} | {orc['feature_tests_total']} | {nop['reward']} | {orc['reward']} "
+                        f"| {orc['regression_tests_passed']}/{orc['regression_tests_total']} | {mutants} | PASS |")
+        else:
+            failed += 1
+            rows.append(f"| {name} | {meta['task_id']} | - | - | - | - | - | FAILED |")
+    lines = ["# Build summary", "",
+             "| Feature | Task | Feature tests | nop reward | oracle reward | Existing tests passing | Mutation testing | Status |",
+             "|---|---|---|---|---|---|---|---|"] + rows
+    (ROOT / "evidence").mkdir(exist_ok=True)
+    (ROOT / "evidence" / "summary.md").write_text("\n".join(lines) + "\n")
+    print("\n" + "\n".join(lines))
+    print(f"\n{len(names) - failed} of {len(names)} features built and validated.")
+    sys.exit(1 if failed else 0)
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] in ("check", "build"):
         (check if sys.argv[1] == "check" else build)(sys.argv[2])
+    elif len(sys.argv) == 2 and sys.argv[1] == "build-all":
+        build_all()
     else:
-        sys.exit("usage: python3 factory.py check|build <feature>")
+        sys.exit("usage: python3 factory.py check|build <feature>  |  python3 factory.py build-all")
