@@ -1,9 +1,9 @@
-KILLED   1 float instead of exact decimal -> 15 failed, 18 passed in 0.11s
-KILLED   2 NaN and infinity allowed -> 5 failed, 28 passed in 0.07s
-KILLED   3 wrong exception caught -> 6 failed, 27 passed in 0.08s
-KILLED   4 error message changed -> 11 failed, 22 passed in 0.08s
-KILLED   5 Decimal passthrough removed -> 1 failed, 32 passed in 0.07s
-KILLED   6 wrong type name -> 2 failed, 31 passed in 0.09s
-KILLED   7 not exported from click -> 33 failed in 0.16s
-KILLED   8 top-level import decimal (by click's own test_imports) -> 1 failed in 0.08s
-click folder restored: []
+KILLED   1 float instead of exact decimal (by feature tests) -> 15 failed, 18 passed in 0.14s
+KILLED   2 NaN and infinity allowed (by feature tests) -> 5 failed, 28 passed in 0.09s
+KILLED   3 wrong exception caught (by feature tests) -> 6 failed, 27 passed in 0.07s
+KILLED   4 error message changed (by feature tests) -> 11 failed, 22 passed in 0.09s
+KILLED   5 Decimal passthrough removed (by feature tests) -> 1 failed, 32 passed in 0.09s
+KILLED   6 wrong type name (by feature tests) -> 2 failed, 31 passed in 0.06s
+KILLED   7 not exported from click (by feature tests) -> 33 failed in 0.23s
+KILLED   8 top-level import added (by click's own regression test) -> 1 failed in 0.06s
+8 of 8 mutants killed

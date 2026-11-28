@@ -1,0 +1,13 @@
+[
+  {"name": "empty string accepted", "file": "src/click/types.py", "old": "if match is not None and any(match.groups()):", "new": "if match is not None:"},
+  {"name": "overflow crashes instead of usage error", "file": "src/click/types.py", "old": "except (ValueError, OverflowError):", "new": "except ValueError:"},
+  {"name": "non-ASCII digits accepted", "file": "src/click/types.py", "old": "[0-9]", "new": "\\d"},
+  {"name": "uppercase units accepted", "file": "src/click/types.py", "old": "_DURATION_RE.fullmatch(text)", "new": "_DURATION_RE.fullmatch(text.lower())"},
+  {"name": "units mixed up", "file": "src/click/types.py", "old": "(?:([0-9]+)h)?(?:([0-9]+)m)?", "new": "(?:([0-9]+)m)?(?:([0-9]+)h)?"},
+  {"name": "whitespace not stripped", "file": "src/click/types.py", "old": "text = str(value).strip()", "new": "text = str(value)"},
+  {"name": "timedelta passthrough removed", "file": "src/click/types.py", "old": "if isinstance(value, timedelta):", "new": "if False:"},
+  {"name": "days and hours swapped", "file": "src/click/types.py", "old": "days=days, hours=hours", "new": "days=hours, hours=days"},
+  {"name": "wrong type name", "file": "src/click/types.py", "old": "name = \"duration\"", "new": "name = \"time\""},
+  {"name": "not exported from click", "file": "src/click/__init__.py", "old": "from .types import DURATION as DURATION\n", "new": ""},
+  {"name": "top-level import added", "file": "src/click/types.py", "old": "import abc\n", "new": "import abc\nimport fractions\n", "target": "regression"}
+]
