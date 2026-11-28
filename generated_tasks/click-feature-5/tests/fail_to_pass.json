@@ -1,0 +1,19 @@
+[
+  "test_feature.py::test_sort_options_defaults_to_false_and_is_stored",
+  "test_feature.py::test_without_sorting_the_declaration_order_is_kept[None]",
+  "test_feature.py::test_without_sorting_the_declaration_order_is_kept[False]",
+  "test_feature.py::test_with_sorting_the_options_are_alphabetical",
+  "test_feature.py::test_sorting_ignores_case",
+  "test_feature.py::test_the_first_declared_name_is_the_key_and_dashes_are_ignored",
+  "test_feature.py::test_options_with_equal_keys_keep_their_declaration_order[False]",
+  "test_feature.py::test_options_with_equal_keys_keep_their_declaration_order[True]",
+  "test_feature.py::test_hidden_options_stay_hidden",
+  "test_feature.py::test_positional_arguments_are_not_sorted",
+  "test_feature.py::test_groups_support_sorting_and_subcommands_do_not_inherit_it",
+  "test_feature.py::test_a_sorted_subcommand_does_not_change_its_group",
+  "test_feature.py::test_processing_order_is_not_changed[args0]",
+  "test_feature.py::test_processing_order_is_not_changed[args1]",
+  "test_feature.py::test_processing_order_is_not_changed[args2]",
+  "test_feature.py::test_only_the_order_of_the_option_rows_changes",
+  "test_feature.py::test_info_dict_is_unchanged"
+]

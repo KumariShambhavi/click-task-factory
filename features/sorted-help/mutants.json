@@ -1,0 +1,63 @@
+[
+  {
+    "name": "sorting never happens",
+    "file": "src/click/core.py",
+    "old": "if self.sort_options:",
+    "new": "if False:"
+  },
+  {
+    "name": "sorting is case sensitive",
+    "file": "src/click/core.py",
+    "old": "return name.lstrip(\"-\").lower()",
+    "new": "return name.lstrip(\"-\")"
+  },
+  {
+    "name": "dashes are not stripped",
+    "file": "src/click/core.py",
+    "old": "return name.lstrip(\"-\").lower()",
+    "new": "return name.lower()"
+  },
+  {
+    "name": "last declared name used as the key",
+    "file": "src/click/core.py",
+    "old": "param.opts[0] if param.opts",
+    "new": "param.opts[-1] if param.opts"
+  },
+  {
+    "name": "parameter name used as the key",
+    "file": "src/click/core.py",
+    "old": "name = param.opts[0] if param.opts else param.name or \"\"",
+    "new": "name = param.name or \"\""
+  },
+  {
+    "name": "order is reversed",
+    "file": "src/click/core.py",
+    "old": "records.sort(key=sort_key)",
+    "new": "records.sort(key=sort_key, reverse=True)"
+  },
+  {
+    "name": "ties are reversed",
+    "file": "src/click/core.py",
+    "old": "records.sort(key=sort_key)",
+    "new": "records.reverse()\n            records.sort(key=sort_key)"
+  },
+  {
+    "name": "sort_options not stored",
+    "file": "src/click/core.py",
+    "old": "self.sort_options = sort_options",
+    "new": "self.sort_options = False"
+  },
+  {
+    "name": "sorting on by default",
+    "file": "src/click/core.py",
+    "old": "sort_options: bool = False,",
+    "new": "sort_options: bool = True,"
+  },
+  {
+    "name": "top-level import added",
+    "file": "src/click/core.py",
+    "old": "import enum\nimport errno\n",
+    "new": "import enum\nimport errno\nimport fractions\n",
+    "target": "regression"
+  }
+]
