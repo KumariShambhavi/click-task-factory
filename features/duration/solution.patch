@@ -1,0 +1,126 @@
+diff --git a/CHANGES.md b/CHANGES.md
+index 9fdc700..61e3e69 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,10 @@
++## Version 8.6.0
++
++Unreleased
++
++- Add {data}`click.DURATION`, a parameter type that converts values such as
++  `90m` or `2h30m` to {class}`datetime.timedelta`.
++
+ ## Version 8.5.1
+ 
+ Released 2026-11-09
+diff --git a/docs/api.md b/docs/api.md
+index df62cf5..6210b15 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -227,6 +227,10 @@ classes and functions.
+ .. autodata:: UUID
+ ```
+ 
++```{eval-rst}
++.. autodata:: DURATION
++```
++
+ ```{eval-rst}
+ .. autodata:: UNPROCESSED
+ ```
+diff --git a/docs/parameter-types.md b/docs/parameter-types.md
+index 470eb07..5b628e5 100644
+--- a/docs/parameter-types.md
++++ b/docs/parameter-types.md
+@@ -122,6 +122,9 @@ The supported parameter {ref}`click-api-types` are
+ 
+ - {data}`click.UUID`: A parameter that accepts UUID values. This is not automatically guessed but represented as
+   {class}`uuid.UUID`.
++- {data}`click.DURATION`: A parameter that accepts durations such as `90m` or
++  `2h30m`, made of the units `d`, `h`, `m` and `s` in that order. It is not
++  automatically guessed but represented as {class}`datetime.timedelta`.
+ 
+ ```{eval-rst}
+ *   .. autoclass:: Choice
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c2add84 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..97a1e15 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -907,6 +909,38 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++_DURATION_RE = re.compile(r"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?")
++
++
++class DurationParamType(ParamType[timedelta]):
++    name = "duration"
++
++    def convert(
++        self, value: timedelta | str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        text = str(value).strip()
++        match = _DURATION_RE.fullmatch(text)
++
++        if match is not None and any(match.groups()):
++            try:
++                days, hours, minutes, seconds = (int(g or 0) for g in match.groups())
++                return timedelta(
++                    days=days, hours=hours, minutes=minutes, seconds=seconds
++                )
++            except (ValueError, OverflowError):
++                pass
++
++        self.fail(
++            _("{value!r} is not a valid duration.").format(value=text), param, ctx
++        )
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1429,6 +1463,12 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter such as ``90m`` or ``2h30m``. The value is
++#: converted to :class:`datetime.timedelta`.
++#:
++#: .. versionadded:: 8.6
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

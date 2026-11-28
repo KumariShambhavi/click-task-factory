@@ -1,0 +1,3 @@
+title = "click.DURATION parameter type"
+task_id = "click-feature-2"
+novelty_keywords = ["duration", "timedelta"]

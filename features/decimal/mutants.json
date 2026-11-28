@@ -1,0 +1,10 @@
+[
+  {"name": "float instead of exact decimal", "file": "src/click/types.py", "old": "decimal.Decimal(text)", "new": "decimal.Decimal(float(text))"},
+  {"name": "NaN and infinity allowed", "file": "src/click/types.py", "old": " or not result.is_finite()", "new": ""},
+  {"name": "wrong exception caught", "file": "src/click/types.py", "old": "except decimal.InvalidOperation:", "new": "except ValueError:"},
+  {"name": "error message changed", "file": "src/click/types.py", "old": "is not a valid decimal.", "new": "is not a valid number."},
+  {"name": "Decimal passthrough removed", "file": "src/click/types.py", "old": "if isinstance(value, decimal.Decimal):", "new": "if False:"},
+  {"name": "wrong type name", "file": "src/click/types.py", "old": "name = \"decimal\"", "new": "name = \"number\""},
+  {"name": "not exported from click", "file": "src/click/__init__.py", "old": "from .types import DECIMAL as DECIMAL\n", "new": ""},
+  {"name": "top-level import added", "file": "src/click/types.py", "old": "import abc\n", "new": "import abc\nimport decimal\n", "target": "regression"}
+]

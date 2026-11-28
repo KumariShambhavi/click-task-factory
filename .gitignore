@@ -5,3 +5,4 @@ sandbox/
 runs/
 __pycache__/
 *.pyc
+.work/
