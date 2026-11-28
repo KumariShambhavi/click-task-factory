@@ -1,0 +1,81 @@
+[
+  {
+    "name": "too-few check off by one",
+    "file": "src/click/core.py",
+    "old": "count < self.min_count",
+    "new": "count <= self.min_count"
+  },
+  {
+    "name": "too-many check off by one",
+    "file": "src/click/core.py",
+    "old": "count > self.max_count",
+    "new": "count >= self.max_count"
+  },
+  {
+    "name": "singular wording lost",
+    "file": "src/click/core.py",
+    "old": "Expected at most {n} value, got",
+    "new": "Expected at most {n} values, got"
+  },
+  {
+    "name": "message wording changed",
+    "file": "src/click/core.py",
+    "old": "Expected at least {n} values, got",
+    "new": "Expected at least {n} values, found"
+  },
+  {
+    "name": "options without values are checked",
+    "file": "src/click/core.py",
+    "old": "            and value\n            and (self.min_count is not None",
+    "new": "            and (self.min_count is not None"
+  },
+  {
+    "name": "limits without multiple allowed",
+    "file": "src/click/core.py",
+    "old": "raise TypeError(f\"'{bound_name}' is only valid with 'multiple'.\")",
+    "new": "pass"
+  },
+  {
+    "name": "booleans accepted as limits",
+    "file": "src/click/core.py",
+    "old": "if isinstance(bound, bool) or not isinstance(bound, int):",
+    "new": "if not isinstance(bound, int):"
+  },
+  {
+    "name": "negative limits allowed",
+    "file": "src/click/core.py",
+    "old": "raise ValueError(f\"'{bound_name}' cannot be negative.\")",
+    "new": "pass"
+  },
+  {
+    "name": "min above max allowed",
+    "file": "src/click/core.py",
+    "old": "raise ValueError(\"'min_count' cannot be greater than 'max_count'.\")",
+    "new": "pass"
+  },
+  {
+    "name": "min_count not stored",
+    "file": "src/click/core.py",
+    "old": "self.min_count = min_count",
+    "new": "self.min_count = None"
+  },
+  {
+    "name": "max_count not stored",
+    "file": "src/click/core.py",
+    "old": "self.max_count = max_count",
+    "new": "self.max_count = None"
+  },
+  {
+    "name": "nargs occurrences flattened",
+    "file": "src/click/core.py",
+    "old": "count = len(value)\n\n            if self.min_count",
+    "new": "count = sum(len(v) if isinstance(v, tuple) else 1 for v in value)\n\n            if self.min_count"
+  },
+  {
+    "name": "top-level import added",
+    "file": "src/click/core.py",
+    "old": "import enum\nimport errno\n",
+    "new": "import enum\nimport errno\nimport fractions\n",
+    "target": "regression"
+  }
+]

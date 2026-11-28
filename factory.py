@@ -11,6 +11,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 import tomllib
 from pathlib import Path
 
@@ -35,6 +36,22 @@ RUN pip install --no-cache-dir -e . pytest==8.4.1 pytest-json-ctrf==0.3.5
 
 def sh(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
+
+
+NETWORK_ERRORS = ("no such host", "timeout", "timed out", "connection reset",
+                  "connection refused", "temporary failure", "tls handshake",
+                  "unexpected eof", "network is unreachable")
+
+
+def sh_retry(cmd, attempts=5, wait=20):
+    """Run a command, retrying only when the failure looks like a network problem."""
+    for n in range(1, attempts + 1):
+        r = sh(cmd)
+        text = (r.stderr + r.stdout).lower()
+        if r.returncode == 0 or n == attempts or not any(e in text for e in NETWORK_ERRORS):
+            return r
+        print(f"      network problem (attempt {n}/{attempts}), retrying in {wait}s ...", flush=True)
+        time.sleep(wait)
 
 
 def stage(n, name, ok, detail=""):
@@ -77,7 +94,7 @@ def check(name):
     (build_dir / "Dockerfile").write_text(DOCKERFILE.format(commit=commit))
     tag = f"click-factory-base:{commit[:12]}"
     print("[3] ...   building the base image (the first run can take several minutes)", flush=True)
-    r = sh(["docker", "build", "-t", tag, str(build_dir)])
+    r = sh_retry(["docker", "build", "-t", tag, str(build_dir)])
     stage(3, f"base image built from commit {commit[:12]}", r.returncode == 0,
           tag if r.returncode == 0 else r.stderr[-800:])
 
@@ -171,11 +188,17 @@ def in_container_env(tag, fdir, script, env):
 
 
 def harbor_check(tdir, agent, outdir):
-    shutil.rmtree(outdir, ignore_errors=True)
-    r = sh(["harbor", "run", "-p", str(tdir), "-a", agent, "-k", "1", "-o", str(outdir),
-            "--no-delete", "-y"])
-    found = sorted(Path(outdir).rglob("summary.json"))
-    return (json.loads(found[0].read_text()) if found else None), r
+    for attempt in range(1, 4):
+        shutil.rmtree(outdir, ignore_errors=True)
+        r = sh(["harbor", "run", "-p", str(tdir), "-a", agent, "-k", "1", "-o", str(outdir),
+                "--no-delete", "-y"])
+        found = sorted(Path(outdir).rglob("summary.json"))
+        if found:
+            return json.loads(found[0].read_text()), r
+        if attempt < 3:
+            print(f"      Harbor gave no result (attempt {attempt}/3), retrying in 20s ...", flush=True)
+            time.sleep(20)
+    return None, r
 
 
 def run_mutants(tag, fdir, mutants):
