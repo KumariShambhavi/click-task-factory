@@ -226,6 +226,8 @@ def run_mutants(tag, fdir, mutants):
 
 
 def build(name):
+    if shutil.which("harbor") is None:
+        sys.exit('harbor was not found on PATH. Install it with: pip install "harbor==0.25.*"')
     check(name)
     fdir = (FEATURES / name).resolve()
     meta = tomllib.loads((fdir / "feature.toml").read_text())

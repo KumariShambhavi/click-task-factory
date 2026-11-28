@@ -29,7 +29,7 @@ Every task starts from the real click release 8.5.1 (commit `cf19179e8e2fd54c601
 git clone https://github.com/KumariShambhavi/click-task-factory.git
 cd click-task-factory
 python3 -m venv .venv && source .venv/bin/activate
-pip install "harbor==0.25.*"
+pip install --retries 10 --timeout 60 "harbor==0.25.*"
 
 python3 factory.py build-all          # all five features, about 20-30 minutes
 python3 factory.py build decimal      # one feature
