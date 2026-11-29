@@ -48,3 +48,6 @@ Each instruction states every tested behaviour. Hidden requirements are avoided 
 - Features and solutions were written by a model reading the code, then verified automatically. A manual fix is made only when a stage fails, and each such fix is listed above.
 - Stage 4 is keyword-based.
 - The pipeline needs Python 3.11 or newer.
+
+## Harbor lint
+`harbor lint` on the five generated tasks reports a single finding per task, `shared-verifier`, and nothing else (output in `evidence/harbor-lint.txt`). This is deliberate. A shared verifier is Harbor's default, and Harbor's guidance is to use it when the tests need the agent's workspace. These tests import the click source the agent edited; a separate verifier receives only `/logs/artifacts` and configured artifacts, so the modified source would have to be packaged as an artifact.
