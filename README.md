@@ -103,3 +103,47 @@ Problems found by the pipeline itself and fixed by hand are listed in `docs/TECH
 - The verifier shares the agent's container (`shared` mode). Harbor's linter prefers `separate`; it was not used to keep tasks simple.
 - Building needs internet access, because the image clones click from GitHub.
 - The first build of each task image takes several minutes.
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `factory.py` | the pipeline: `check`, `build`, `build-all` |
+| `features/<name>/` | the authored input of each feature: `feature.toml`, `instruction.md`, `solution.patch`, `test_feature.py`, `mutants.json` |
+| `templates/` | `test.sh` (reward rule) and `solve.sh` (applies the patch), copied into every task |
+| `generated_tasks/` | pipeline output: the five Harbor task packages |
+| `evidence/` | validation results: `summary.md`, and `<task>/pipeline/` with nop and oracle summaries, mutation results and a report |
+| `tasks/` | the first two tasks, built by hand before the pipeline existed; stage 13 compares the pipeline output with them |
+| `tools/` | the first standalone mutation scripts, now built into `factory.py` |
+| `prompts/author_feature.md` | the rules used to author a feature folder |
+| `docs/TECHNICAL.md` | design decisions, problems found and fixed, models and tools |
+| `BASE_COMMIT.txt` | the pinned click commit |
+
+`runs/` and `.work/` are scratch folders created when the pipeline runs and are not committed.
+
+## Running the Harbor checks by hand
+
+After a build, any generated task can be checked directly with Harbor:
+
+```bash
+harbor run -p generated_tasks/click-feature-4 -a nop -k 1 -o runs/manual-nop --no-delete -y
+harbor run -p generated_tasks/click-feature-4 -a oracle -k 1 -o runs/manual-oracle --no-delete -y
+find runs/manual-nop runs/manual-oracle -name reward.txt -exec sh -c 'echo "{}:"; cat "{}"' \;
+```
+
+Expected: `nop` writes reward `0.0` and `oracle` writes `1.0`. The folder next to `reward.txt` also holds `summary.json` with the number of feature and regression tests passed.
+
+## What a correct run looks like
+
+- `check <feature>` ends with `All checks passed` and equal numbers of feature tests failing before and passing after the solution.
+- `build <feature>` ends with `BUILD COMPLETE` and lists nop 0.0, oracle 1.0 and `N of N mutants killed`.
+- `build-all` ends with `5 of 5 features built and validated.` and writes `evidence/summary.md`.
+- A failing stage prints `[N] FAIL` followed by the reason.
+
+## Troubleshooting
+
+- `Docker is running` fails: start Docker Desktop (on Windows use WSL2 with Docker's WSL integration enabled for your distro).
+- `no such host`, timeouts or connection resets: a network drop. The pipeline retries image builds and Harbor runs; run the same command again if it still fails.
+- `harbor was not found on PATH`: activate the virtual environment and run `pip install "harbor==0.25.*"`.
+- A `tomllib` error: Python 3.11 or newer is required.
+- The first build of a task image takes several minutes and Harbor prints nothing while it works.
